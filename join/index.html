@@ -15,7 +15,22 @@
         <a href="../privacy/">Privacy</a>
         <a href="../support/">Support</a>
       </nav>
-      <h1>You're invited to a group on Dela</h1>
+      <!-- Dela's mark. Its circles come together for an invite, and stay apart
+      when the link is incomplete. -->
+      <header class="invite" id="invite">
+        <svg viewBox="0 0 490 312" aria-hidden="true">
+          <clipPath id="left"><circle cx="155" cy="156" r="143" /></clipPath>
+          <clipPath id="right"><circle cx="335" cy="156" r="143" /></clipPath>
+          <g clip-path="url(#left)">
+            <g class="shared" clip-path="url(#right)">
+              <path d="M180 100l130-45M180 146l130-45M180 192l130-45M180 238l130-45M180 284l130-45" />
+            </g>
+          </g>
+          <circle cx="155" cy="156" r="143" />
+          <circle class="group" cx="335" cy="156" r="143" />
+        </svg>
+        <h1>You're invited to a group on Dela</h1>
+      </header>
       <p class="intro">
         Dela is an app for splitting shared expenses in a group. You don't need
         an account.
@@ -64,7 +79,7 @@
           <a class="button" id="open">Open in Dela</a>
         </p>
         <p class="fallback">
-          Nothing happens? Copy the code and paste it in Dela instead.
+          Didn't work? Come back here, copy the code and paste it in Dela.
           <button type="button" id="copy">Copy invite code</button>
         </p>
         <p id="copied" role="status"></p>
@@ -104,6 +119,7 @@
         for (const id of ["incomplete", "computer", "steps"]) {
           element(id).hidden = id !== view
         }
+        element("invite").classList.toggle("apart", !inviteCode)
         element("copied").textContent = ""
         if (inviteCode) {
           element("open").href =
@@ -136,22 +152,24 @@
 
       async function copy() {
         const code = inviteCode
+        const status = element("copied")
+        // Emptied first, so that a screen reader says it again the next time.
+        status.textContent = ""
         let copied = true
         try {
           await navigator.clipboard.writeText(code)
         } catch {
           copied = copyBySelecting(code)
         }
-        const said = element("copied")
         if (copied) {
-          said.textContent = "Invite code copied."
+          status.textContent = "Invite code copied."
         } else {
-          const shown = document.createElement("span")
-          shown.className = "code"
-          shown.textContent = code
-          said.replaceChildren(
+          const codeText = document.createElement("span")
+          codeText.className = "code"
+          codeText.textContent = code
+          status.replaceChildren(
             "Your browser blocked copying. Press and hold the code to copy it: ",
-            shown,
+            codeText,
           )
         }
       }
