@@ -1,0 +1,278 @@
+<!doctype html>
+<!-- Written by _join/generate.mjs. Change the files there, not this. -->
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-text="title">Bạn được mời vào một nhóm trên Dela</title>
+    <!-- What chat apps show when the link is shared, in the sender's language:
+    they read it without running the script. There is no og:url on purpose: it
+    would be this address without an invite code, and an app that opened it
+    instead of the link would lose the code. Chat apps remember the image by
+    its address, so a new image needs a new file name. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dela" />
+    <meta property="og:title" content="Bạn được mời vào một nhóm" />
+    <meta property="og:description" content="Chia tiền với bạn bè. Không cần tài khoản." />
+    <meta
+      property="og:image"
+      content="https://rasmussvala.github.io/dela/join/preview.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo của Dela" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../join/style.css" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../../icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main>
+      <h1 data-text="title">Bạn được mời vào một nhóm trên Dela</h1>
+      <p class="intro" data-text="intro">Chia tiền với bạn bè. Không cần tài khoản.</p>
+
+      <div class="screens">
+        <img
+          class="back"
+          src="../../join/balances.webp"
+          alt="Dela hiển thị ai nợ ai" data-alt="balancesImage"
+          width="720"
+          height="1565"
+        />
+        <img
+          class="front"
+          src="../../join/expenses.webp"
+          alt="Dela hiển thị các khoản chi của một nhóm" data-alt="expensesImage"
+          width="720"
+          height="1565"
+        />
+      </div>
+
+      <noscript>
+        <h2>Hãy bật JavaScript</h2>
+        <p class="message">Trang này cần JavaScript để đọc lời mời của bạn.</p>
+      </noscript>
+
+      <div id="incomplete" hidden>
+        <h2 data-text="incomplete">Liên kết này không đầy đủ</h2>
+        <p class="message" data-text="incompleteHelp">Hãy nhờ người mời gửi lại.</p>
+      </div>
+
+      <div id="computer" hidden>
+        <h2 data-text="computer">Mở liên kết này trên điện thoại</h2>
+        <p class="message" data-text="computerHelp">Dela dành cho iPhone và Android.</p>
+      </div>
+
+      <div id="steps" hidden>
+        <h2 data-text="getApp">1. Tải ứng dụng</h2>
+        <p class="badges">
+          <!-- The App Store needs a country here: Dela is not sold in the US,
+          which an address without one leads to. -->
+          <a href="https://apps.apple.com/se/app/id6816649456"
+            ><img
+              src="../../badges/app-store.svg"
+              alt="Tải về trên App Store" data-alt="appStore"
+              width="144"
+              height="48"
+          /></a>
+          <a
+            href="https://play.google.com/store/apps/details?id=com.rasmussvala.opensplit"
+            ><img
+              class="google-play"
+              src="../../badges/google-play.png"
+              alt="Tải trên Google Play" data-alt="googlePlay"
+              width="186"
+              height="72"
+          /></a>
+        </p>
+
+        <h2 data-text="comeBack">2. Quay lại đây và tham gia nhóm</h2>
+        <a class="button" id="open" data-text="open">Mở trong Dela</a>
+        <p class="fallback">
+          <span id="copied" role="status"></span>
+          <button type="button" id="copy"></button>
+        </p>
+      </div>
+
+      <footer>
+        <a href="../../privacy/" data-text="privacy">Quyền riêng tư</a>
+        <a href="../../support/" data-text="support">Hỗ trợ</a>
+        <p class="legal" data-text="trademarks">App Store và logo Apple là nhãn hiệu của Apple Inc. Google Play là nhãn hiệu của Google LLC.</p>
+      </footer>
+    </main>
+
+    <script>
+const TEXTS = {
+  "en": {"title":"You're invited to a group on Dela","intro":"Split costs with friends. No account needed.","expensesImage":"Dela showing a group's expenses","balancesImage":"Dela showing who owes whom","incomplete":"This link is incomplete","incompleteHelp":"Ask your friend to send it again.","computer":"Open this link on your phone","computerHelp":"Dela is for iPhone and Android.","getApp":"1. Get the app","appStore":"Download on the App Store","googlePlay":"Get it on Google Play","comeBack":"2. Come back and join","open":"Open in Dela","openFailed":"Didn't work?","copy":"Copy invite code","copied":"Copied. Paste it in Dela.","copyAgain":"Copy again","copyByHand":"Press and hold to copy: {{code}}","privacy":"Privacy","support":"Support","trademarks":"App Store and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC."},
+  "sv": {"title":"Du är inbjuden till en grupp på Dela","intro":"Dela på utgifter med vänner. Inget konto behövs.","expensesImage":"Dela visar en grupps utgifter","balancesImage":"Dela visar vem som är skyldig vem","incomplete":"Länken är inte fullständig","incompleteHelp":"Be din vän skicka den igen.","computer":"Öppna länken på telefonen","computerHelp":"Dela finns för iPhone och Android.","getApp":"1. Hämta appen","appStore":"Hämta i App Store","googlePlay":"Ladda ned på Google Play","comeBack":"2. Kom tillbaka och gå med","open":"Öppna i Dela","openFailed":"Fungerade det inte?","copy":"Kopiera inbjudningskod","copied":"Kopierat. Klistra in koden i Dela.","copyAgain":"Kopiera igen","copyByHand":"Håll in för att kopiera: {{code}}","privacy":"Integritet","support":"Support","trademarks":"App Store och Apples logotyp är varumärken som tillhör Apple Inc. Google Play är ett varumärke som tillhör Google LLC."},
+  "nb": {"title":"Du er invitert til en gruppe på Dela","intro":"Del utgifter med venner. Du trenger ingen konto.","expensesImage":"Dela viser utgiftene i en gruppe","balancesImage":"Dela viser hvem som skylder hvem","incomplete":"Denne lenken er ufullstendig","incompleteHelp":"Be vennen din sende den på nytt.","computer":"Åpne denne lenken på telefonen","computerHelp":"Dela er for iPhone og Android.","getApp":"1. Last ned appen","appStore":"Last ned fra App Store","googlePlay":"Last ned på Google Play","comeBack":"2. Kom tilbake og bli med","open":"Åpne i Dela","openFailed":"Fungerte det ikke?","copy":"Kopier invitasjonskode","copied":"Kopiert. Lim den inn i Dela.","copyAgain":"Kopier igjen","copyByHand":"Hold inne for å kopiere: {{code}}","privacy":"Personvern","support":"Hjelp","trademarks":"App Store og Apple-logoen er varemerker som tilhører Apple Inc. Google Play er et varemerke som tilhører Google LLC."},
+  "da": {"title":"Du er inviteret til en gruppe på Dela","intro":"Del udgifter med venner. Du behøver ikke en konto.","expensesImage":"Dela viser en gruppes udgifter","balancesImage":"Dela viser, hvem der skylder hvem","incomplete":"Linket er ufuldstændigt","incompleteHelp":"Bed din ven om at sende det igen.","computer":"Åbn linket på din telefon","computerHelp":"Dela er til iPhone og Android.","getApp":"1. Hent appen","appStore":"Hent i App Store","googlePlay":"Hent i Google Play","comeBack":"2. Kom tilbage, og bliv medlem","open":"Åbn i Dela","openFailed":"Virkede det ikke?","copy":"Kopier invitationskode","copied":"Kopieret. Indsæt den i Dela.","copyAgain":"Kopier igen","copyByHand":"Hold fingeren nede for at kopiere: {{code}}","privacy":"Privatliv","support":"Hjælp","trademarks":"App Store og Apple-logoet er varemærker tilhørende Apple Inc. Google Play er et varemærke tilhørende Google LLC."},
+  "fi": {"title":"Sinut on kutsuttu ryhmään Dela-sovelluksessa","intro":"Jaa kuluja kavereiden kanssa. Tiliä ei tarvita.","expensesImage":"Dela näyttää ryhmän kulut","balancesImage":"Dela näyttää, kuka on velkaa kenelle","incomplete":"Linkki on puutteellinen","incompleteHelp":"Pyydä kaveriasi lähettämään se uudelleen.","computer":"Avaa linkki puhelimella","computerHelp":"Dela on saatavilla iPhonelle ja Androidille.","getApp":"1. Lataa sovellus","appStore":"Lataa App Storesta","googlePlay":"Lataa se Google Playsta","comeBack":"2. Palaa tänne ja liity ryhmään","open":"Avaa Dela-sovelluksessa","openFailed":"Eikö toiminut?","copy":"Kopioi kutsukoodi","copied":"Kopioitu. Liitä se Dela-sovellukseen.","copyAgain":"Kopioi uudelleen","copyByHand":"Kopioi pitämällä painettuna: {{code}}","privacy":"Tietosuoja","support":"Tuki","trademarks":"App Store ja Apple-logo ovat Apple Inc:n tavaramerkkejä. Google Play on Google LLC:n tavaramerkki."},
+  "de": {"title":"Du wurdest in eine Gruppe auf Dela eingeladen","intro":"Teile Kosten mit Freunden. Kein Konto nötig.","expensesImage":"Dela zeigt die Ausgaben einer Gruppe","balancesImage":"Dela zeigt, wer wem etwas schuldet","incomplete":"Dieser Link ist unvollständig","incompleteHelp":"Lass ihn dir noch einmal schicken.","computer":"Öffne diesen Link auf deinem Telefon","computerHelp":"Dela gibt es für iPhone und Android.","getApp":"1. Lade die App","appStore":"Laden im App Store","googlePlay":"Jetzt bei Google Play","comeBack":"2. Komm zurück und tritt der Gruppe bei","open":"In Dela öffnen","openFailed":"Hat es nicht geklappt?","copy":"Einladungscode kopieren","copied":"Kopiert. Füge ihn in Dela ein.","copyAgain":"Erneut kopieren","copyByHand":"Zum Kopieren gedrückt halten: {{code}}","privacy":"Datenschutz","support":"Hilfe","trademarks":"App Store und das Apple-Logo sind Marken der Apple Inc. Google Play ist eine Marke der Google LLC."},
+  "nl": {"title":"Je bent uitgenodigd voor een groep op Dela","intro":"Deel kosten met vrienden. Geen account nodig.","expensesImage":"Dela laat de uitgaven van een groep zien","balancesImage":"Dela laat zien wie aan wie moet betalen","incomplete":"Deze link is onvolledig","incompleteHelp":"Vraag de afzender om hem opnieuw te sturen.","computer":"Open deze link op je telefoon","computerHelp":"Dela is er voor iPhone en Android.","getApp":"1. Download de app","appStore":"Download in de App Store","googlePlay":"Ontdek het op Google Play","comeBack":"2. Kom terug en doe mee","open":"Openen in Dela","openFailed":"Werkte het niet?","copy":"Uitnodigingscode kopiëren","copied":"Gekopieerd. Plak hem in Dela.","copyAgain":"Opnieuw kopiëren","copyByHand":"Houd ingedrukt om te kopiëren: {{code}}","privacy":"Privacy","support":"Hulp","trademarks":"App Store en het Apple-logo zijn handelsmerken van Apple Inc. Google Play is een handelsmerk van Google LLC."},
+  "fr": {"title":"On t’invite à rejoindre un groupe sur Dela","intro":"Partage les dépenses entre amis. Pas besoin de compte.","expensesImage":"Dela affiche les dépenses d’un groupe","balancesImage":"Dela affiche qui doit de l’argent à qui","incomplete":"Ce lien est incomplet","incompleteHelp":"Demande qu’on te le renvoie.","computer":"Ouvre ce lien sur ton téléphone","computerHelp":"Dela est disponible sur iPhone et Android.","getApp":"1. Télécharge l’app","appStore":"Télécharger dans l’App Store","googlePlay":"Disponible sur Google Play","comeBack":"2. Reviens ici et rejoins le groupe","open":"Ouvrir dans Dela","openFailed":"Ça n’a pas marché ?","copy":"Copier le code d’invitation","copied":"Copié. Colle-le dans Dela.","copyAgain":"Copier à nouveau","copyByHand":"Appuie longuement pour copier : {{code}}","privacy":"Confidentialité","support":"Aide","trademarks":"App Store et le logo Apple sont des marques d’Apple Inc. Google Play est une marque de Google LLC."},
+  "es": {"title":"Te han invitado a un grupo en Dela","intro":"Divide gastos con amigos. No hace falta cuenta.","expensesImage":"Dela muestra los gastos de un grupo","balancesImage":"Dela muestra quién le debe a quién","incomplete":"Este enlace está incompleto","incompleteHelp":"Pide que te lo envíen de nuevo.","computer":"Abre este enlace en tu teléfono","computerHelp":"Dela es para iPhone y Android.","getApp":"1. Descarga la app","appStore":"Consíguelo en el App Store","googlePlay":"Disponible en Google Play","comeBack":"2. Vuelve aquí y únete al grupo","open":"Abrir en Dela","openFailed":"¿No funcionó?","copy":"Copiar código de invitación","copied":"Copiado. Pégalo en Dela.","copyAgain":"Copiar de nuevo","copyByHand":"Mantén pulsado para copiar: {{code}}","privacy":"Privacidad","support":"Ayuda","trademarks":"App Store y el logotipo de Apple son marcas comerciales de Apple Inc. Google Play es una marca comercial de Google LLC."},
+  "it": {"title":"Hai ricevuto un invito a un gruppo su Dela","intro":"Dividi le spese con gli amici. Non serve un account.","expensesImage":"Dela mostra le spese di un gruppo","balancesImage":"Dela mostra chi deve soldi a chi","incomplete":"Questo link è incompleto","incompleteHelp":"Chiedi di mandartelo di nuovo.","computer":"Apri questo link sul telefono","computerHelp":"Dela è per iPhone e Android.","getApp":"1. Scarica l’app","appStore":"Scarica su App Store","googlePlay":"Disponibile su Google Play","comeBack":"2. Torna qui e unisciti al gruppo","open":"Apri in Dela","openFailed":"Non ha funzionato?","copy":"Copia codice d’invito","copied":"Copiato. Incollalo in Dela.","copyAgain":"Copia di nuovo","copyByHand":"Tieni premuto per copiare: {{code}}","privacy":"Privacy","support":"Assistenza","trademarks":"App Store e il logo Apple sono marchi di Apple Inc. Google Play è un marchio di Google LLC."},
+  "pt-PT": {"title":"Recebeste um convite para um grupo no Dela","intro":"Divide despesas com amigos. Não é preciso conta.","expensesImage":"O Dela a mostrar as despesas de um grupo","balancesImage":"O Dela a mostrar quem deve a quem","incomplete":"Esta ligação está incompleta","incompleteHelp":"Pede para a enviarem novamente.","computer":"Abre esta ligação no telemóvel","computerHelp":"O Dela é para iPhone e Android.","getApp":"1. Descarrega a app","appStore":"Descarregar na App Store","googlePlay":"Obter no Google Play","comeBack":"2. Volta aqui e entra no grupo","open":"Abrir no Dela","openFailed":"Não funcionou?","copy":"Copiar código de convite","copied":"Copiado. Cola-o no Dela.","copyAgain":"Copiar novamente","copyByHand":"Mantém premido para copiar: {{code}}","privacy":"Privacidade","support":"Suporte","trademarks":"App Store e o logótipo da Apple são marcas comerciais da Apple Inc. Google Play é uma marca comercial da Google LLC."},
+  "pt-BR": {"title":"Você recebeu um convite para um grupo no Dela","intro":"Divida despesas com amigos. Não precisa de conta.","expensesImage":"O Dela mostrando as despesas de um grupo","balancesImage":"O Dela mostrando quem deve a quem","incomplete":"Este link está incompleto","incompleteHelp":"Peça para enviarem de novo.","computer":"Abra este link no celular","computerHelp":"O Dela é para iPhone e Android.","getApp":"1. Baixe o app","appStore":"Baixar na App Store","googlePlay":"Disponível no Google Play","comeBack":"2. Volte aqui e entre no grupo","open":"Abrir no Dela","openFailed":"Não funcionou?","copy":"Copiar código de convite","copied":"Copiado. Cole no Dela.","copyAgain":"Copiar de novo","copyByHand":"Toque e segure para copiar: {{code}}","privacy":"Privacidade","support":"Suporte","trademarks":"App Store e o logotipo da Apple são marcas comerciais da Apple Inc. Google Play é uma marca comercial da Google LLC."},
+  "pl": {"title":"Masz zaproszenie do grupy w Dela","intro":"Dziel się wydatkami ze znajomymi. Bez zakładania konta.","expensesImage":"Dela pokazuje wydatki grupy","balancesImage":"Dela pokazuje, kto komu jest winien pieniądze","incomplete":"Ten link jest niekompletny","incompleteHelp":"Poproś o ponowne przesłanie linku.","computer":"Otwórz ten link w telefonie","computerHelp":"Dela działa na iPhonie i Androidzie.","getApp":"1. Pobierz aplikację","appStore":"Pobierz w App Store","googlePlay":"Pobierz z Google Play","comeBack":"2. Wróć tutaj i dołącz do grupy","open":"Otwórz w Dela","openFailed":"Nie zadziałało?","copy":"Kopiuj kod zaproszenia","copied":"Skopiowano. Wklej kod w Dela.","copyAgain":"Kopiuj ponownie","copyByHand":"Przytrzymaj, aby skopiować: {{code}}","privacy":"Prywatność","support":"Pomoc","trademarks":"App Store i logo Apple są znakami towarowymi Apple Inc. Google Play jest znakiem towarowym Google LLC."},
+  "cs": {"title":"Máš pozvánku do skupiny v aplikaci Dela","intro":"Děl se o výdaje s přáteli. Bez zakládání účtu.","expensesImage":"Dela zobrazuje výdaje skupiny","balancesImage":"Dela zobrazuje, kdo komu dluží","incomplete":"Tento odkaz není úplný","incompleteHelp":"Nech si ho poslat znovu.","computer":"Otevři tento odkaz v telefonu","computerHelp":"Dela je pro iPhone a Android.","getApp":"1. Stáhni si aplikaci","appStore":"Stáhnout v App Store","googlePlay":"Rozjeďte to na Google Play","comeBack":"2. Vrať se sem a přidej se ke skupině","open":"Otevřít v aplikaci Dela","openFailed":"Nefungovalo to?","copy":"Kopírovat kód pozvánky","copied":"Zkopírováno. Vlož kód do aplikace Dela.","copyAgain":"Kopírovat znovu","copyByHand":"Podržením zkopíruješ: {{code}}","privacy":"Soukromí","support":"Podpora","trademarks":"App Store a logo Apple jsou ochranné známky společnosti Apple Inc. Google Play je ochranná známka společnosti Google LLC."},
+  "hu": {"title":"Meghívtak egy csoportba a Dela appban","intro":"Oszd el a kiadásokat a barátaiddal. Fiók nem kell hozzá.","expensesImage":"A Dela egy csoport kiadásait mutatja","balancesImage":"A Dela megmutatja, ki kinek tartozik","incomplete":"Ez a link hiányos","incompleteHelp":"Kérd meg a barátodat, hogy küldje el újra.","computer":"Nyisd meg ezt a linket a telefonodon","computerHelp":"A Dela iPhone-ra és Androidra készült.","getApp":"1. Töltsd le az appot","appStore":"Letölthető az App Store-ból","googlePlay":"Szerezd be: Google Play","comeBack":"2. Gyere vissza, és csatlakozz","open":"Megnyitás a Dela appban","openFailed":"Nem sikerült?","copy":"Meghívókód másolása","copied":"Másolva. Illeszd be a Dela appba.","copyAgain":"Másolás újra","copyByHand":"Tartsd nyomva a másoláshoz: {{code}}","privacy":"Adatvédelem","support":"Támogatás","trademarks":"Az App Store és az Apple logó az Apple Inc. védjegye. A Google Play a Google LLC védjegye."},
+  "tr": {"title":"Dela’da bir gruba davet edildin","intro":"Harcamaları arkadaşlarınla bölüş. Hesap gerekmez.","expensesImage":"Dela bir grubun harcamalarını gösteriyor","balancesImage":"Dela kimin kime borçlu olduğunu gösteriyor","incomplete":"Bu bağlantı eksik","incompleteHelp":"Arkadaşından tekrar göndermesini iste.","computer":"Bu bağlantıyı telefonunda aç","computerHelp":"Dela, iPhone ve Android içindir.","getApp":"1. Uygulamayı indir","appStore":"App Store’dan indirin","googlePlay":"Google Play’den indirin","comeBack":"2. Buraya dön ve gruba katıl","open":"Dela’da aç","openFailed":"Olmadı mı?","copy":"Davet kodunu kopyala","copied":"Kopyalandı. Dela’ya yapıştır.","copyAgain":"Tekrar kopyala","copyByHand":"Kopyalamak için basılı tut: {{code}}","privacy":"Gizlilik","support":"Destek","trademarks":"App Store ve Apple logosu, Apple Inc. şirketinin ticari markalarıdır. Google Play, Google LLC şirketinin ticari markasıdır."},
+  "uk": {"title":"Тебе запросили до групи в Dela","intro":"Діли витрати з друзями. Обліковий запис не потрібен.","expensesImage":"Dela показує витрати групи","balancesImage":"Dela показує, хто кому винен","incomplete":"Це посилання неповне","incompleteHelp":"Попроси надіслати його ще раз.","computer":"Відкрий це посилання на телефоні","computerHelp":"Dela працює на iPhone та Android.","getApp":"1. Завантаж застосунок","appStore":"Завантажити в App Store","googlePlay":"Завантажити з Google Play","comeBack":"2. Повернися сюди й приєднайся до групи","open":"Відкрити в Dela","openFailed":"Не спрацювало?","copy":"Копіювати код запрошення","copied":"Скопійовано. Встав його в Dela.","copyAgain":"Копіювати ще раз","copyByHand":"Утримуй, щоб скопіювати: {{code}}","privacy":"Конфіденційність","support":"Підтримка","trademarks":"App Store і логотип Apple є торговельними марками Apple Inc. Google Play є торговельною маркою Google LLC."},
+  "id": {"title":"Kamu diundang ke grup di Dela","intro":"Patungan dengan teman. Tidak perlu akun.","expensesImage":"Dela menampilkan pengeluaran sebuah grup","balancesImage":"Dela menampilkan siapa berutang kepada siapa","incomplete":"Tautan ini tidak lengkap","incompleteHelp":"Minta temanmu mengirimnya lagi.","computer":"Buka tautan ini di ponselmu","computerHelp":"Dela tersedia untuk iPhone dan Android.","getApp":"1. Unduh aplikasinya","appStore":"Download di App Store","googlePlay":"Dapatkan di Google Play","comeBack":"2. Kembali ke sini, lalu gabung ke grup","open":"Buka di Dela","openFailed":"Tidak berhasil?","copy":"Salin kode undangan","copied":"Tersalin. Tempel di Dela.","copyAgain":"Salin lagi","copyByHand":"Tekan lama untuk menyalin: {{code}}","privacy":"Privasi","support":"Bantuan","trademarks":"App Store dan logo Apple adalah merek dagang Apple Inc. Google Play adalah merek dagang Google LLC."},
+  "ja": {"title":"Delaの​グループに​招待されました","intro":"友だちと​割り勘しましょう。​アカウントは​不要です。","expensesImage":"グループの支出を表示したDelaの画面","balancesImage":"誰が誰に支払うかを表示したDelaの画面","incomplete":"リンクが不完全です","incompleteHelp":"友だちにもう一度送ってもらってください。","computer":"このリンクをスマートフォンで開いてください","computerHelp":"DelaはiPhoneとAndroidに対応しています。","getApp":"1. アプリをダウンロード","appStore":"App Storeからダウンロード","googlePlay":"Google Playで手に入れよう","comeBack":"2. このページに戻って参加","open":"Delaで開く","openFailed":"開けませんでしたか？","copy":"招待コードをコピー","copied":"コピーしました。Delaに貼り付けてください。","copyAgain":"もう一度コピー","copyByHand":"長押ししてコピー：{{code}}","privacy":"プライバシー","support":"サポート","trademarks":"App StoreおよびAppleロゴはApple Inc.の商標です。Google PlayはGoogle LLCの商標です。"},
+  "ko": {"title":"Dela 그룹에 초대받았어요","intro":"친구와 비용을 나눠 보세요. 계정은 필요 없어요.","expensesImage":"그룹의 지출을 보여 주는 Dela 화면","balancesImage":"누가 누구에게 돈을 보낼지 보여 주는 Dela 화면","incomplete":"링크가 완전하지 않아요","incompleteHelp":"친구에게 다시 보내 달라고 하세요.","computer":"휴대폰에서 이 링크를 여세요","computerHelp":"Dela는 iPhone과 Android에서 쓸 수 있어요.","getApp":"1. 앱 다운로드","appStore":"App Store에서 다운로드하기","googlePlay":"Google Play에서 다운로드","comeBack":"2. 돌아와서 그룹 참여하기","open":"Dela에서 열기","openFailed":"열리지 않나요?","copy":"초대 코드 복사","copied":"복사됨. Dela에 붙여넣으세요.","copyAgain":"다시 복사","copyByHand":"길게 눌러 복사: {{code}}","privacy":"개인정보 보호","support":"지원","trademarks":"App Store와 Apple 로고는 Apple Inc.의 상표입니다. Google Play는 Google LLC의 상표입니다."},
+  "zh-Hant": {"title":"你受邀加入Dela 的群組","intro":"和朋友一起分帳，不需要帳號。","expensesImage":"Dela 顯示群組的花費","balancesImage":"Dela 顯示誰欠誰錢","incomplete":"這個連結不完整","incompleteHelp":"請朋友再傳一次。","computer":"請在手機上打開這個連結","computerHelp":"Dela 支援 iPhone 和 Android。","getApp":"1. 下載 App","appStore":"App Store 下載","googlePlay":"Google Play 立即下載","comeBack":"2. 回到這裡加入群組","open":"在 Dela 打開","openFailed":"打不開嗎？","copy":"複製邀請碼","copied":"已複製。貼到 Dela 即可。","copyAgain":"再複製一次","copyByHand":"按住即可複製：{{code}}","privacy":"隱私權","support":"支援","trademarks":"App Store 和 Apple 標誌是 Apple Inc. 的商標。Google Play 是 Google LLC 的商標。"},
+  "zh-Hans": {"title":"你受邀加入Dela 的群组","intro":"和朋友一起分账，不需要账号。","expensesImage":"Dela 显示群组的支出","balancesImage":"Dela 显示谁欠谁钱","incomplete":"这个链接不完整","incompleteHelp":"请朋友再发一次。","computer":"请在手机上打开这个链接","computerHelp":"Dela 支持 iPhone 和 Android。","getApp":"1. 下载 App","appStore":"App Store 下载","googlePlay":"去 Google Play 商店下载","comeBack":"2. 回到这里加入群组","open":"在 Dela 中打开","openFailed":"打不开吗？","copy":"复制邀请码","copied":"已复制。粘贴到 Dela 即可。","copyAgain":"再次复制","copyByHand":"长按可复制：{{code}}","privacy":"隐私","support":"支持","trademarks":"App Store 和 Apple 标志是 Apple Inc. 的商标。Google Play 是 Google LLC 的商标。"},
+  "ru": {"title":"Тебя пригласили в группу в Dela","intro":"Дели расходы с друзьями. Аккаунт не нужен.","expensesImage":"Dela показывает расходы группы","balancesImage":"Dela показывает, кто кому должен","incomplete":"Эта ссылка неполная","incompleteHelp":"Попроси отправить её ещё раз.","computer":"Открой эту ссылку на телефоне","computerHelp":"Dela работает на iPhone и Android.","getApp":"1. Скачай приложение","appStore":"Загрузите в App Store","googlePlay":"Скачать из Google Play","comeBack":"2. Вернись сюда и вступи в группу","open":"Открыть в Dela","openFailed":"Не получилось?","copy":"Копировать код приглашения","copied":"Скопировано. Вставь его в Dela.","copyAgain":"Копировать ещё раз","copyByHand":"Удерживай, чтобы скопировать: {{code}}","privacy":"Конфиденциальность","support":"Поддержка","trademarks":"App Store и логотип Apple — товарные знаки Apple Inc. Google Play — товарный знак Google LLC."},
+  "th": {"title":"เพื่อนชวนคุณเข้ากลุ่มใน Dela","intro":"หารค่าใช้จ่ายกับเพื่อน ไม่ต้องมีบัญชี","expensesImage":"Dela แสดงค่าใช้จ่ายของกลุ่ม","balancesImage":"Dela แสดงว่าใครต้องจ่ายให้ใคร","incomplete":"ลิงก์นี้ไม่สมบูรณ์","incompleteHelp":"ขอให้เพื่อนส่งมาอีกครั้ง","computer":"เปิดลิงก์นี้ในโทรศัพท์ของคุณ","computerHelp":"Dela ใช้ได้บน iPhone และ Android","getApp":"1. ดาวน์โหลดแอป","appStore":"ดาวน์โหลดได้ที่ App Store","googlePlay":"ดาวน์โหลดที่ Google Play","comeBack":"2. กลับมาที่นี่แล้วเข้ากลุ่ม","open":"เปิดใน Dela","openFailed":"เปิดไม่ได้ใช่ไหม","copy":"คัดลอกรหัสเชิญ","copied":"คัดลอกแล้ว วางใน Dela ได้เลย","copyAgain":"คัดลอกอีกครั้ง","copyByHand":"กดค้างไว้เพื่อคัดลอก: {{code}}","privacy":"ความเป็นส่วนตัว","support":"ช่วยเหลือ","trademarks":"App Store และโลโก้ Apple เป็นเครื่องหมายการค้าของ Apple Inc. ส่วน Google Play เป็นเครื่องหมายการค้าของ Google LLC"},
+  "sk": {"title":"Máš pozvánku do skupiny v aplikácii Dela","intro":"Deľ sa o výdavky s priateľmi. Bez zakladania účtu.","expensesImage":"Dela zobrazuje výdavky skupiny","balancesImage":"Dela zobrazuje, kto komu dlhuje","incomplete":"Tento odkaz nie je úplný","incompleteHelp":"Nechaj si ho poslať znova.","computer":"Otvor tento odkaz v telefóne","computerHelp":"Dela je pre iPhone a Android.","getApp":"1. Stiahni si aplikáciu","appStore":"Stiahnuť na App Store","googlePlay":"Získajte to na Google Play","comeBack":"2. Vráť sa sem a pridaj sa do skupiny","open":"Otvoriť v aplikácii Dela","openFailed":"Nefungovalo to?","copy":"Kopírovať kód pozvánky","copied":"Skopírované. Vlož kód do aplikácie Dela.","copyAgain":"Kopírovať znova","copyByHand":"Podržaním skopíruješ: {{code}}","privacy":"Súkromie","support":"Podpora","trademarks":"App Store a logo Apple sú ochranné známky spoločnosti Apple Inc. Google Play je ochranná známka spoločnosti Google LLC."},
+  "el": {"title":"Έχεις πρόσκληση για μια ομάδα στο Dela","intro":"Μοιράσου τα έξοδα με φίλους. Δεν χρειάζεται λογαριασμός.","expensesImage":"Το Dela δείχνει τα έξοδα μιας ομάδας","balancesImage":"Το Dela δείχνει ποιος χρωστάει σε ποιον","incomplete":"Αυτός ο σύνδεσμος δεν είναι πλήρης","incompleteHelp":"Ζήτα να σου τον στείλουν ξανά.","computer":"Άνοιξε αυτόν τον σύνδεσμο στο τηλέφωνό σου","computerHelp":"Το Dela είναι για iPhone και Android.","getApp":"1. Κατέβασε την εφαρμογή","appStore":"Λήψη στο App Store","googlePlay":"Αποκτήστε το στο Google Play","comeBack":"2. Γύρνα εδώ και μπες στην ομάδα","open":"Άνοιγμα στο Dela","openFailed":"Δεν λειτούργησε;","copy":"Αντιγραφή κωδικού πρόσκλησης","copied":"Αντιγράφηκε. Επικόλλησέ τον στο Dela.","copyAgain":"Αντιγραφή ξανά","copyByHand":"Πάτα παρατεταμένα για αντιγραφή: {{code}}","privacy":"Απόρρητο","support":"Υποστήριξη","trademarks":"Το App Store και το λογότυπο Apple είναι εμπορικά σήματα της Apple Inc. Το Google Play είναι εμπορικό σήμα της Google LLC."},
+  "hr": {"title":"Imaš pozivnicu za grupu u aplikaciji Dela","intro":"Dijeli troškove s prijateljima. Korisnički račun nije potreban.","expensesImage":"Dela prikazuje troškove grupe","balancesImage":"Dela prikazuje tko kome duguje","incomplete":"Ova poveznica nije potpuna","incompleteHelp":"Zamoli da ti je ponovno pošalju.","computer":"Otvori ovu poveznicu na telefonu","computerHelp":"Dela je za iPhone i Android.","getApp":"1. Preuzmi aplikaciju","appStore":"Preuzmite s App Storea","googlePlay":"Preuzmite na Google Playu","comeBack":"2. Vrati se ovamo i pridruži se grupi","open":"Otvori u aplikaciji Dela","openFailed":"Nije uspjelo?","copy":"Kopiraj pozivni kod","copied":"Kopirano. Zalijepi ga u aplikaciju Dela.","copyAgain":"Kopiraj ponovno","copyByHand":"Dodirni i zadrži za kopiranje: {{code}}","privacy":"Privatnost","support":"Podrška","trademarks":"App Store i logotip Apple žigovi su tvrtke Apple Inc. Google Play žig je tvrtke Google LLC."},
+  "ro": {"title":"Ai primit o invitație într-un grup pe Dela","intro":"Împarte cheltuielile cu prietenii. Nu ai nevoie de cont.","expensesImage":"Dela arată cheltuielile unui grup","balancesImage":"Dela arată cine cui datorează bani","incomplete":"Acest link este incomplet","incompleteHelp":"Cere să ți-l trimită din nou.","computer":"Deschide linkul pe telefon","computerHelp":"Dela este pentru iPhone și Android.","getApp":"1. Descarcă aplicația","appStore":"Descărcați de pe App Store","googlePlay":"Descarcă de pe Google Play","comeBack":"2. Revino aici și intră în grup","open":"Deschide în Dela","openFailed":"N-a funcționat?","copy":"Copiază codul de invitație","copied":"Copiat. Lipește-l în Dela.","copyAgain":"Copiază din nou","copyByHand":"Ține apăsat pentru a copia: {{code}}","privacy":"Confidențialitate","support":"Asistență","trademarks":"App Store și sigla Apple sunt mărci comerciale ale Apple Inc. Google Play este o marcă comercială a Google LLC."},
+  "ms": {"title":"Anda dijemput menyertai kumpulan di Dela","intro":"Kongsi kos dengan rakan. Tidak perlu akaun.","expensesImage":"Dela menunjukkan perbelanjaan sebuah kumpulan","balancesImage":"Dela menunjukkan siapa berhutang dengan siapa","incomplete":"Pautan ini tidak lengkap","incompleteHelp":"Minta rakan anda menghantarnya semula.","computer":"Buka pautan ini pada telefon anda","computerHelp":"Dela tersedia untuk iPhone dan Android.","getApp":"1. Muat turun apl","appStore":"Muat turun pada App Store","googlePlay":"Dapatkan di Google Play","comeBack":"2. Kembali ke sini dan sertai kumpulan","open":"Buka di Dela","openFailed":"Tidak berjaya?","copy":"Salin kod jemputan","copied":"Disalin. Tampal di Dela.","copyAgain":"Salin lagi","copyByHand":"Tekan lama untuk menyalin: {{code}}","privacy":"Privasi","support":"Sokongan","trademarks":"App Store dan logo Apple ialah tanda dagangan Apple Inc. Google Play ialah tanda dagangan Google LLC."},
+  "vi": {"title":"Bạn được mời vào một nhóm trên Dela","intro":"Chia tiền với bạn bè. Không cần tài khoản.","expensesImage":"Dela hiển thị các khoản chi của một nhóm","balancesImage":"Dela hiển thị ai nợ ai","incomplete":"Liên kết này không đầy đủ","incompleteHelp":"Hãy nhờ người mời gửi lại.","computer":"Mở liên kết này trên điện thoại","computerHelp":"Dela dành cho iPhone và Android.","getApp":"1. Tải ứng dụng","appStore":"Tải về trên App Store","googlePlay":"Tải trên Google Play","comeBack":"2. Quay lại đây và tham gia nhóm","open":"Mở trong Dela","openFailed":"Không mở được?","copy":"Sao chép mã mời","copied":"Đã sao chép. Hãy dán vào Dela.","copyAgain":"Sao chép lại","copyByHand":"Nhấn giữ để sao chép: {{code}}","privacy":"Quyền riêng tư","support":"Hỗ trợ","trademarks":"App Store và logo Apple là nhãn hiệu của Apple Inc. Google Play là nhãn hiệu của Google LLC."},
+  "hi": {"title":"आपको Dela पर एक ग्रुप में इनवाइट किया गया है","intro":"दोस्तों के साथ खर्च बाँटें। अकाउंट की ज़रूरत नहीं।","expensesImage":"Dela में एक ग्रुप के खर्च","balancesImage":"Dela में दिखता है कि कौन किसको पैसे देगा","incomplete":"यह लिंक अधूरा है","incompleteHelp":"अपने दोस्त से इसे फिर से भेजने को कहें।","computer":"यह लिंक अपने फ़ोन पर खोलें","computerHelp":"Dela iPhone और Android के लिए है।","getApp":"1. ऐप डाउनलोड करें","appStore":"App Store से डाउनलोड करें","googlePlay":"इसे Google Play पर पाएँ","comeBack":"2. वापस आएँ और ग्रुप में शामिल हों","open":"Dela में खोलें","openFailed":"नहीं खुला?","copy":"इनवाइट कोड कॉपी करें","copied":"कॉपी हो गया। इसे Dela में पेस्ट करें।","copyAgain":"फिर से कॉपी करें","copyByHand":"कॉपी करने के लिए दबाकर रखें: {{code}}","privacy":"निजता","support":"सहायता","trademarks":"App Store और Apple का लोगो, Apple Inc. के ट्रेडमार्क हैं। Google Play, Google LLC का ट्रेडमार्क है।"},
+  "ca": {"title":"T’han convidat a un grup a Dela","intro":"Divideix despeses amb els amics. No cal cap compte.","expensesImage":"Dela mostra les despeses d’un grup","balancesImage":"Dela mostra qui deu diners a qui","incomplete":"Aquest enllaç està incomplet","incompleteHelp":"Demana que te’l tornin a enviar.","computer":"Obre aquest enllaç al telèfon","computerHelp":"Dela és per a iPhone i Android.","getApp":"1. Baixa l’app","appStore":"Descarregar a l’App Store","googlePlay":"Baixa a Google Play","comeBack":"2. Torna aquí i uneix-te al grup","open":"Obre a Dela","openFailed":"No ha funcionat?","copy":"Copia el codi d’invitació","copied":"Copiat. Enganxa’l a Dela.","copyAgain":"Torna a copiar","copyByHand":"Mantén premut per copiar: {{code}}","privacy":"Privacitat","support":"Ajuda","trademarks":"App Store i el logotip d’Apple són marques comercials d’Apple Inc. Google Play és una marca comercial de Google LLC."},
+  "sl": {"title":"Imaš vabilo v skupino v aplikaciji Dela","intro":"Deli stroške s prijatelji. Uporabniški račun ni potreben.","expensesImage":"Dela prikazuje stroške skupine","balancesImage":"Dela prikazuje, kdo komu dolguje","incomplete":"Ta povezava ni popolna","incompleteHelp":"Prosi, naj ti jo pošljejo znova.","computer":"Odpri to povezavo v telefonu","computerHelp":"Dela je za iPhone in Android.","getApp":"1. Prenesi aplikacijo","appStore":"Prenos iz App Store","googlePlay":"Na voljo v Googlu Play","comeBack":"2. Vrni se sem in se pridruži skupini","open":"Odpri v aplikaciji Dela","openFailed":"Ni delovalo?","copy":"Kopiraj kodo vabila","copied":"Kopirano. Prilepi jo v aplikacijo Dela.","copyAgain":"Kopiraj znova","copyByHand":"Pridrži za kopiranje: {{code}}","privacy":"Zasebnost","support":"Podpora","trademarks":"App Store in logotip Apple sta blagovni znamki družbe Apple Inc. Google Play je blagovna znamka družbe Google LLC."},
+}
+
+// The same rules as src/i18n/languageFor.ts in opensplit-native, so that the
+// page and the app agree. In small letters, as some browsers write a region.
+function codeFor(tag) {
+  const [language, ...rest] = tag.toLowerCase().split("-")
+  const script = rest.find((part) => /^[a-z]{4}$/.test(part))
+  const region = rest.find((part) => /^([a-z]{2}|\d{3})$/.test(part))
+  switch (language) {
+    case "no":
+    case "nn":
+      return "nb"
+    case "pt":
+      return region === "br" ? "pt-br" : "pt-pt"
+    case "zh":
+      if (script) return `zh-${script}`
+      return ["tw", "hk", "mo"].includes(region) ? "zh-hant" : "zh-hans"
+    default:
+      return language
+  }
+}
+
+// The first of the reader's languages that Dela has, or English.
+function readersLanguage() {
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    const wanted = codeFor(tag)
+    const found = Object.keys(TEXTS).find(
+      (code) => code.toLowerCase() === wanted,
+    )
+    if (found) return found
+  }
+  return "en"
+}
+
+const language = readersLanguage()
+const text = (name) => TEXTS[language][name]
+
+// The page arrives in the language of the link, which is the sender's.
+document.documentElement.lang = language
+for (const part of document.querySelectorAll("[data-text]")) {
+  part.textContent = text(part.dataset.text)
+}
+for (const image of document.querySelectorAll("[data-alt]")) {
+  image.alt = text(image.dataset.alt)
+}
+
+// The invite code is in the part of the address after #, which browsers do not
+// send to the server. Keep it that way: nothing on this page may send the code
+// anywhere. The app makes these links in src/lib/inviteLink.ts in
+// opensplit-native, and links already sent must keep working.
+function readInviteCode() {
+  try {
+    return decodeURIComponent(location.hash.slice(1)).trim() || null
+  } catch {
+    // An encoded character was cut in half, so the code is not whole.
+    return null
+  }
+}
+
+// Touch counts as well as the name, because an iPad, and an Android phone
+// asking for the desktop site, both say they are computers.
+function isPhone() {
+  return (
+    /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    matchMedia("(pointer: coarse)").matches
+  )
+}
+
+const element = (id) => document.getElementById(id)
+let inviteCode = null
+
+function show() {
+  inviteCode = readInviteCode()
+  const view = !inviteCode ? "incomplete" : isPhone() ? "steps" : "computer"
+  for (const id of ["incomplete", "computer", "steps"]) {
+    element(id).hidden = id !== view
+  }
+  element("copied").textContent = text("openFailed")
+  element("copy").textContent = text("copy")
+  element("copy").hidden = false
+  if (inviteCode) {
+    element("open").href =
+      `opensplitnative://groups/${encodeURIComponent(inviteCode)}`
+  } else {
+    element("open").removeAttribute("href")
+  }
+}
+
+// For the browsers inside chat apps, which may not offer the clipboard.
+function copyBySelecting(code) {
+  const field = document.createElement("textarea")
+  field.value = code
+  field.readOnly = true
+  field.style.position = "fixed"
+  field.style.opacity = "0"
+  document.body.append(field)
+  field.select()
+  field.setSelectionRange(0, code.length)
+  let copied = false
+  try {
+    copied = document.execCommand("copy")
+  } catch {
+    // Not allowed here either.
+  }
+  field.remove()
+  element("copy").focus()
+  return copied
+}
+
+async function copy() {
+  const code = inviteCode
+  const status = element("copied")
+  // Emptied first, so that a screen reader says it again the next time.
+  status.textContent = ""
+  let copied = true
+  try {
+    await navigator.clipboard.writeText(code)
+  } catch {
+    copied = copyBySelecting(code)
+  }
+  if (copied) {
+    status.textContent = text("copied")
+    element("copy").textContent = text("copyAgain")
+  } else {
+    const codeText = document.createElement("span")
+    codeText.className = "code"
+    codeText.textContent = code
+    const [before, after] = text("copyByHand").split("{{code}}")
+    status.replaceChildren(before, codeText, after)
+    element("copy").hidden = true
+  }
+}
+
+element("copy").addEventListener("click", copy)
+addEventListener("hashchange", show)
+show()
+    </script>
+  </body>
+</html>
