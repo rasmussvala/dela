@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- {{warning}} -->
+<html lang="{{language}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-text="title"></title>
+    <!-- What chat apps show when the link is shared, in the sender's language:
+    they read it without running the script. There is no og:url on purpose: it
+    would be this address without an invite code, and an app that opened it
+    instead of the link would lose the code. Chat apps remember the image by
+    its address, so a new image needs a new file name. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dela" />
+    <meta property="og:title" content="{{previewTitle}}" />
+    <meta property="og:description" content="{{intro}}" />
+    <meta
+      property="og:image"
+      content="https://rasmussvala.github.io/dela/join/preview.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{logo}}" />
+    <link rel="stylesheet" href="{{site}}style.css" />
+    <link rel="stylesheet" href="{{site}}join/style.css" />
+    <link rel="icon" type="image/png" sizes="48x48" href="{{site}}icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="{{site}}icons/apple-touch-icon.png" />
+  </head>
+  <body>
+    <main>
+      <h1 data-text="title"></h1>
+      <p class="intro" data-text="intro"></p>
+
+      <div class="screens">
+        <img
+          class="back"
+          src="{{site}}join/balances.webp"
+          data-alt="balancesImage"
+          width="720"
+          height="1565"
+        />
+        <img
+          class="front"
+          src="{{site}}join/expenses.webp"
+          data-alt="expensesImage"
+          width="720"
+          height="1565"
+        />
+      </div>
+
+      <noscript>
+        <h2>{{noScript}}</h2>
+        <p class="message">{{noScriptHelp}}</p>
+      </noscript>
+
+      <div id="incomplete" hidden>
+        <h2 data-text="incomplete"></h2>
+        <p class="message" data-text="incompleteHelp"></p>
+      </div>
+
+      <div id="computer" hidden>
+        <h2 data-text="computer"></h2>
+        <p class="message" data-text="computerHelp"></p>
+      </div>
+
+      <div id="steps" hidden>
+        <h2 data-text="getApp"></h2>
+        <p class="badges">
+          <!-- The App Store needs a country here: Dela is not sold in the US,
+          which an address without one leads to. -->
+          <a href="https://apps.apple.com/se/app/id6816649456"
+            ><img
+              src="{{site}}badges/app-store.svg"
+              data-alt="appStore"
+              width="144"
+              height="48"
+          /></a>
+          <a
+            href="https://play.google.com/store/apps/details?id=com.rasmussvala.opensplit"
+            ><img
+              class="google-play"
+              src="{{site}}badges/google-play.png"
+              data-alt="googlePlay"
+              width="186"
+              height="72"
+          /></a>
+        </p>
+
+        <h2 data-text="comeBack"></h2>
+        <a class="button" id="open" data-text="open"></a>
+        <p class="fallback">
+          <span id="copied" role="status"></span>
+          <button type="button" id="copy"></button>
+        </p>
+      </div>
+
+      <footer>
+        <a href="{{site}}privacy/" data-text="privacy"></a>
+        <a href="{{site}}support/" data-text="support"></a>
+        <p class="legal" data-text="trademarks"></p>
+      </footer>
+    </main>
+
+    <script>
+const TEXTS = {{texts}}
+
+{{script}}
+    </script>
+  </body>
+</html>

@@ -1,20 +1,19 @@
 <!doctype html>
+<!-- Written by _join/generate.mjs. Change the files there, not this. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>You're invited to a group on Dela</title>
-    <!-- What chat apps show when the link is shared. There is no og:url on
-    purpose: it would be this address without an invite code, and an app that
-    opened it instead of the link would lose the code. Chat apps remember the
-    image by its address, so a new image needs a new file name. -->
+    <title data-text="title">You're invited to a group on Dela</title>
+    <!-- What chat apps show when the link is shared, in the sender's language:
+    they read it without running the script. There is no og:url on purpose: it
+    would be this address without an invite code, and an app that opened it
+    instead of the link would lose the code. Chat apps remember the image by
+    its address, so a new image needs a new file name. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dela" />
     <meta property="og:title" content="You're invited to a group" />
-    <meta
-      property="og:description"
-      content="Split costs with friends. No account needed."
-    />
+    <meta property="og:description" content="Split costs with friends. No account needed." />
     <meta
       property="og:image"
       content="https://rasmussvala.github.io/dela/join/preview.png"
@@ -24,27 +23,27 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Dela's logo" />
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../join/style.css" />
     <link rel="icon" type="image/png" sizes="48x48" href="../icons/favicon-48.png" />
     <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png" />
   </head>
   <body>
     <main>
-      <h1>You're invited to a group on Dela</h1>
-      <p class="intro">Split costs with friends. No account needed.</p>
+      <h1 data-text="title">You're invited to a group on Dela</h1>
+      <p class="intro" data-text="intro">Split costs with friends. No account needed.</p>
 
       <div class="screens">
         <img
           class="back"
-          src="balances.webp"
-          alt="Dela showing who owes whom"
+          src="../join/balances.webp"
+          alt="Dela showing who owes whom" data-alt="balancesImage"
           width="720"
           height="1565"
         />
         <img
           class="front"
-          src="expenses.webp"
-          alt="Dela showing a group's expenses"
+          src="../join/expenses.webp"
+          alt="Dela showing a group's expenses" data-alt="expensesImage"
           width="720"
           height="1565"
         />
@@ -56,24 +55,24 @@
       </noscript>
 
       <div id="incomplete" hidden>
-        <h2>This link is incomplete</h2>
-        <p class="message">Ask your friend to send it again.</p>
+        <h2 data-text="incomplete">This link is incomplete</h2>
+        <p class="message" data-text="incompleteHelp">Ask your friend to send it again.</p>
       </div>
 
       <div id="computer" hidden>
-        <h2>Open this link on your phone</h2>
-        <p class="message">Dela is for iPhone and Android.</p>
+        <h2 data-text="computer">Open this link on your phone</h2>
+        <p class="message" data-text="computerHelp">Dela is for iPhone and Android.</p>
       </div>
 
       <div id="steps" hidden>
-        <h2>1. Get the app</h2>
+        <h2 data-text="getApp">1. Get the app</h2>
         <p class="badges">
           <!-- The App Store needs a country here: Dela is not sold in the US,
           which an address without one leads to. -->
           <a href="https://apps.apple.com/se/app/id6816649456"
             ><img
               src="../badges/app-store.svg"
-              alt="Download on the App Store"
+              alt="Download on the App Store" data-alt="appStore"
               width="144"
               height="48"
           /></a>
@@ -82,121 +81,167 @@
             ><img
               class="google-play"
               src="../badges/google-play.png"
-              alt="Get it on Google Play"
+              alt="Get it on Google Play" data-alt="googlePlay"
               width="186"
               height="72"
           /></a>
         </p>
 
-        <h2>2. Come back and join</h2>
-        <a class="button" id="open">Open in Dela</a>
+        <h2 data-text="comeBack">2. Come back and join</h2>
+        <a class="button" id="open" data-text="open">Open in Dela</a>
         <p class="fallback">
-          <span id="copied" role="status">Didn't work?</span>
-          <button type="button" id="copy">Copy invite code</button>
+          <span id="copied" role="status"></span>
+          <button type="button" id="copy"></button>
         </p>
       </div>
 
       <footer>
-        <a href="../privacy/">Privacy</a>
-        <a href="../support/">Support</a>
-        <p class="legal">
-          App Store and the Apple logo are trademarks of Apple Inc. Google Play
-          is a trademark of Google LLC.
-        </p>
+        <a href="../privacy/" data-text="privacy">Privacy</a>
+        <a href="../support/" data-text="support">Support</a>
+        <p class="legal" data-text="trademarks">App Store and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC.</p>
       </footer>
     </main>
 
     <script>
-      // The invite code is in the part of the address after #, which browsers
-      // do not send to the server. Keep it that way: nothing on this page may
-      // send the code anywhere. The app makes these links in
-      // src/lib/inviteLink.ts in opensplit-native, and links already sent must
-      // keep working.
-      function readInviteCode() {
-        try {
-          return decodeURIComponent(location.hash.slice(1)).trim() || null
-        } catch {
-          // An encoded character was cut in half, so the code is not whole.
-          return null
-        }
-      }
+const TEXTS = {
+  "en": {"title":"You're invited to a group on Dela","intro":"Split costs with friends. No account needed.","expensesImage":"Dela showing a group's expenses","balancesImage":"Dela showing who owes whom","incomplete":"This link is incomplete","incompleteHelp":"Ask your friend to send it again.","computer":"Open this link on your phone","computerHelp":"Dela is for iPhone and Android.","getApp":"1. Get the app","appStore":"Download on the App Store","googlePlay":"Get it on Google Play","comeBack":"2. Come back and join","open":"Open in Dela","openFailed":"Didn't work?","copy":"Copy invite code","copied":"Copied. Paste it in Dela.","copyAgain":"Copy again","copyByHand":"Press and hold to copy: {{code}}","privacy":"Privacy","support":"Support","trademarks":"App Store and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC."},
+  "sv": {"title":"Du är inbjuden till en grupp i Dela","intro":"Dela på kostnader med vänner. Inget konto behövs.","expensesImage":"Dela visar en grupps utgifter","balancesImage":"Dela visar vem som är skyldig vem","incomplete":"Länken är inte fullständig","incompleteHelp":"Be din vän skicka den igen.","computer":"Öppna länken på telefonen","computerHelp":"Dela finns för iPhone och Android.","getApp":"1. Hämta appen","appStore":"Hämta i App Store","googlePlay":"Ladda ned på Google Play","comeBack":"2. Kom tillbaka och gå med","open":"Öppna i Dela","openFailed":"Fungerade det inte?","copy":"Kopiera inbjudningskoden","copied":"Kopierad. Klistra in den i Dela.","copyAgain":"Kopiera igen","copyByHand":"Håll in för att kopiera: {{code}}","privacy":"Integritet","support":"Support","trademarks":"App Store och Apples logotyp är varumärken som tillhör Apple Inc. Google Play är ett varumärke som tillhör Google LLC."},
+}
 
-      // Touch counts as well as the name, because an iPad, and an Android
-      // phone asking for the desktop site, both say they are computers.
-      function isPhone() {
-        return (
-          /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
-          matchMedia("(pointer: coarse)").matches
-        )
-      }
+// The same rules as src/i18n/languageFor.ts in opensplit-native, so that the
+// page and the app agree. In small letters, as some browsers write a region.
+function codeFor(tag) {
+  const [language, ...rest] = tag.toLowerCase().split("-")
+  const script = rest.find((part) => /^[a-z]{4}$/.test(part))
+  const region = rest.find((part) => /^([a-z]{2}|\d{3})$/.test(part))
+  switch (language) {
+    case "no":
+    case "nn":
+      return "nb"
+    case "pt":
+      return region === "br" ? "pt-br" : "pt-pt"
+    case "zh":
+      if (script) return `zh-${script}`
+      return ["tw", "hk", "mo"].includes(region) ? "zh-hant" : "zh-hans"
+    default:
+      return language
+  }
+}
 
-      const element = (id) => document.getElementById(id)
-      let inviteCode = null
+// The first of the reader's languages that Dela has, or English.
+function readersLanguage() {
+  for (const tag of navigator.languages ?? [navigator.language]) {
+    const wanted = codeFor(tag)
+    const found = Object.keys(TEXTS).find(
+      (code) => code.toLowerCase() === wanted,
+    )
+    if (found) return found
+  }
+  return "en"
+}
 
-      function show() {
-        inviteCode = readInviteCode()
-        const view = !inviteCode ? "incomplete" : isPhone() ? "steps" : "computer"
-        for (const id of ["incomplete", "computer", "steps"]) {
-          element(id).hidden = id !== view
-        }
-        element("copied").textContent = "Didn't work?"
-        element("copy").textContent = "Copy invite code"
-        element("copy").hidden = false
-        if (inviteCode) {
-          element("open").href =
-            `opensplitnative://groups/${encodeURIComponent(inviteCode)}`
-        } else {
-          element("open").removeAttribute("href")
-        }
-      }
+const language = readersLanguage()
+const text = (name) => TEXTS[language][name]
 
-      // For the browsers inside chat apps, which may not offer the clipboard.
-      function copyBySelecting(text) {
-        const field = document.createElement("textarea")
-        field.value = text
-        field.readOnly = true
-        field.style.position = "fixed"
-        field.style.opacity = "0"
-        document.body.append(field)
-        field.select()
-        field.setSelectionRange(0, text.length)
-        let copied = false
-        try {
-          copied = document.execCommand("copy")
-        } catch {
-          // Not allowed here either.
-        }
-        field.remove()
-        element("copy").focus()
-        return copied
-      }
+// The page arrives in the language of the link, which is the sender's.
+document.documentElement.lang = language
+for (const part of document.querySelectorAll("[data-text]")) {
+  part.textContent = text(part.dataset.text)
+}
+for (const image of document.querySelectorAll("[data-alt]")) {
+  image.alt = text(image.dataset.alt)
+}
 
-      async function copy() {
-        const code = inviteCode
-        const status = element("copied")
-        // Emptied first, so that a screen reader says it again the next time.
-        status.textContent = ""
-        let copied = true
-        try {
-          await navigator.clipboard.writeText(code)
-        } catch {
-          copied = copyBySelecting(code)
-        }
-        if (copied) {
-          status.textContent = "Copied. Paste it in Dela."
-          element("copy").textContent = "Copy again"
-        } else {
-          const codeText = document.createElement("span")
-          codeText.className = "code"
-          codeText.textContent = code
-          status.replaceChildren("Press and hold to copy: ", codeText)
-          element("copy").hidden = true
-        }
-      }
+// The invite code is in the part of the address after #, which browsers do not
+// send to the server. Keep it that way: nothing on this page may send the code
+// anywhere. The app makes these links in src/lib/inviteLink.ts in
+// opensplit-native, and links already sent must keep working.
+function readInviteCode() {
+  try {
+    return decodeURIComponent(location.hash.slice(1)).trim() || null
+  } catch {
+    // An encoded character was cut in half, so the code is not whole.
+    return null
+  }
+}
 
-      element("copy").addEventListener("click", copy)
-      addEventListener("hashchange", show)
-      show()
+// Touch counts as well as the name, because an iPad, and an Android phone
+// asking for the desktop site, both say they are computers.
+function isPhone() {
+  return (
+    /Android|iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    matchMedia("(pointer: coarse)").matches
+  )
+}
+
+const element = (id) => document.getElementById(id)
+let inviteCode = null
+
+function show() {
+  inviteCode = readInviteCode()
+  const view = !inviteCode ? "incomplete" : isPhone() ? "steps" : "computer"
+  for (const id of ["incomplete", "computer", "steps"]) {
+    element(id).hidden = id !== view
+  }
+  element("copied").textContent = text("openFailed")
+  element("copy").textContent = text("copy")
+  element("copy").hidden = false
+  if (inviteCode) {
+    element("open").href =
+      `opensplitnative://groups/${encodeURIComponent(inviteCode)}`
+  } else {
+    element("open").removeAttribute("href")
+  }
+}
+
+// For the browsers inside chat apps, which may not offer the clipboard.
+function copyBySelecting(code) {
+  const field = document.createElement("textarea")
+  field.value = code
+  field.readOnly = true
+  field.style.position = "fixed"
+  field.style.opacity = "0"
+  document.body.append(field)
+  field.select()
+  field.setSelectionRange(0, code.length)
+  let copied = false
+  try {
+    copied = document.execCommand("copy")
+  } catch {
+    // Not allowed here either.
+  }
+  field.remove()
+  element("copy").focus()
+  return copied
+}
+
+async function copy() {
+  const code = inviteCode
+  const status = element("copied")
+  // Emptied first, so that a screen reader says it again the next time.
+  status.textContent = ""
+  let copied = true
+  try {
+    await navigator.clipboard.writeText(code)
+  } catch {
+    copied = copyBySelecting(code)
+  }
+  if (copied) {
+    status.textContent = text("copied")
+    element("copy").textContent = text("copyAgain")
+  } else {
+    const codeText = document.createElement("span")
+    codeText.className = "code"
+    codeText.textContent = code
+    const [before, after] = text("copyByHand").split("{{code}}")
+    status.replaceChildren(before, codeText, after)
+    element("copy").hidden = true
+  }
+}
+
+element("copy").addEventListener("click", copy)
+addEventListener("hashchange", show)
+show()
     </script>
   </body>
 </html>
