@@ -1,18 +1,21 @@
+/* The app's colours, from src/theme/palette.js in opensplit-native. */
 :root {
   color-scheme: light dark;
-  --text: #2b2521;
-  --muted: #6f655d;
-  --background: #fbf8f4;
-  --rule: #e4dbd0;
-  --link: #b4492f;
+  --text: #2a1c12;
+  --muted: #62554c;
+  --background: #f9f1e2;
+  --rule: #cfc2b1;
+  --link: #b46200;
+  --on-link: #fcf8f0;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #efe8e0;
-    --muted: #a89d93;
-    --background: #1b1714;
+    --text: #f0eae0;
+    --muted: #989189;
+    --background: #110c08;
     --rule: #322c28;
-    --link: #fd8c70;
+    --link: #f6b84d;
+    --on-link: #190f0a;
   }
 }
 body {
@@ -79,27 +82,31 @@ nav a[aria-current="page"] {
   color: var(--muted);
   margin-bottom: 1.5rem;
 }
-.actions {
+.badges {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+.badges a {
+  display: flex;
+}
+/* Google's file has empty space around the badge. This takes it away, so that
+the two badges are the same height. */
+.google-play {
+  margin: -12px;
+}
 .button {
-  flex: 1 1 7rem;
+  display: block;
   padding: 0.7rem 1rem;
-  border: 1px solid var(--link);
   border-radius: 999px;
   background: var(--link);
-  color: var(--background);
+  color: var(--on-link);
   font-weight: 600;
   text-align: center;
   text-decoration: none;
 }
-.button.outline {
-  background: none;
-  color: var(--link);
-}
-.fallback {
+.fallback,
+.legal {
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -108,10 +115,14 @@ nav a[aria-current="page"] {
   padding: 0.5rem 0;
   border: 0;
   background: none;
-  color: var(--link);
+  color: var(--text);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
+}
+.legal {
+  margin-top: 2.5rem;
+  font-size: 0.75rem;
 }
 .code {
   overflow-wrap: anywhere;
@@ -125,53 +136,8 @@ nav a[aria-current="page"] {
   font-display: swap;
 }
 .invite {
-  margin-bottom: 1.25rem;
-  padding: 1.5rem 1.25rem 1.25rem;
-  border-radius: 1.5rem;
-  background: #fd8c70;
-  color: #2a1c12;
-}
-.invite h1 {
-  margin: 0;
-  font: 500 2.1rem/1.15 Fraunces, Georgia, serif;
-  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  font: 500 2.25rem/1.2 Fraunces, Georgia, serif;
+  letter-spacing: -0.045em;
   text-wrap: balance;
-}
-.invite svg {
-  display: block;
-  height: 6.5rem;
-  margin-bottom: 1.25rem;
-  /* The right circle starts outside the drawing. */
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 20;
-}
-.group {
-  animation: join 0.9s cubic-bezier(0.3, 0, 0.2, 1) backwards;
-}
-.shared {
-  animation: share 0.3s 0.8s ease-out backwards;
-}
-.apart .group {
-  animation: none;
-  transform: translateX(150px);
-}
-.apart .shared {
-  display: none;
-}
-@keyframes join {
-  from {
-    transform: translateX(150px);
-  }
-}
-@keyframes share {
-  from {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .invite * {
-    animation: none;
-  }
 }

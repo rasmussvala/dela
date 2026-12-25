@@ -15,22 +15,7 @@
         <a href="../privacy/">Privacy</a>
         <a href="../support/">Support</a>
       </nav>
-      <!-- Dela's mark. Its circles come together for an invite, and stay apart
-      when the link is incomplete. -->
-      <header class="invite" id="invite">
-        <svg viewBox="0 0 490 312" aria-hidden="true">
-          <clipPath id="left"><circle cx="155" cy="156" r="143" /></clipPath>
-          <clipPath id="right"><circle cx="335" cy="156" r="143" /></clipPath>
-          <g clip-path="url(#left)">
-            <g class="shared" clip-path="url(#right)">
-              <path d="M180 100l130-45M180 146l130-45M180 192l130-45M180 238l130-45M180 284l130-45" />
-            </g>
-          </g>
-          <circle cx="155" cy="156" r="143" />
-          <circle class="group" cx="335" cy="156" r="143" />
-        </svg>
-        <h1>You're invited to a group on Dela</h1>
-      </header>
+      <h1 class="invite">You're invited to a group on Dela</h1>
       <p class="intro">
         Dela is an app for splitting shared expenses in a group. You don't need
         an account.
@@ -61,28 +46,39 @@
       <div id="steps" hidden>
         <h2>1. Install Dela</h2>
         <p>Skip this if you already have it.</p>
-        <p class="actions">
+        <p class="badges">
           <!-- The App Store needs a country here: Dela is not sold in the US,
           which an address without one leads to. -->
-          <a class="button outline" href="https://apps.apple.com/se/app/id6816649456"
-            >App Store</a
-          >
+          <a href="https://apps.apple.com/se/app/id6816649456"
+            ><img
+              class="app-store"
+              src="../badges/app-store.svg"
+              alt="Download on the App Store"
+              width="144"
+              height="48"
+          /></a>
           <a
-            class="button outline"
             href="https://play.google.com/store/apps/details?id=com.rasmussvala.opensplit"
-            >Google Play</a
-          >
+            ><img
+              class="google-play"
+              src="../badges/google-play.png"
+              alt="Get it on Google Play"
+              width="186"
+              height="72"
+          /></a>
         </p>
 
         <h2>2. Come back here and open the group</h2>
-        <p class="actions">
-          <a class="button" id="open">Open in Dela</a>
-        </p>
+        <p><a class="button" id="open">Open in Dela</a></p>
         <p class="fallback">
           Didn't work? Come back here, copy the code and paste it in Dela.
           <button type="button" id="copy">Copy invite code</button>
         </p>
         <p id="copied" role="status"></p>
+        <p class="legal">
+          App Store, Apple and the Apple logo are trademarks of Apple Inc.
+          Google Play and the Google Play logo are trademarks of Google LLC.
+        </p>
       </div>
     </main>
 
@@ -119,7 +115,6 @@
         for (const id of ["incomplete", "computer", "steps"]) {
           element(id).hidden = id !== view
         }
-        element("invite").classList.toggle("apart", !inviteCode)
         element("copied").textContent = ""
         if (inviteCode) {
           element("open").href =
