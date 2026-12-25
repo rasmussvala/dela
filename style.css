@@ -6,7 +6,6 @@
   --background: #f9f1e2;
   --rule: #cfc2b1;
   --link: #b46200;
-  --on-link: #fcf8f0;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -15,7 +14,6 @@
     --background: #110c08;
     --rule: #322c28;
     --link: #f6b84d;
-    --on-link: #190f0a;
   }
 }
 body {
@@ -81,63 +79,4 @@ nav a[aria-current="page"] {
 .intro {
   color: var(--muted);
   margin-bottom: 1.5rem;
-}
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.badges a {
-  display: flex;
-}
-/* Google's file has empty space around the badge. This takes it away, so that
-the two badges are the same height. */
-.google-play {
-  margin: -12px;
-}
-.button {
-  display: block;
-  padding: 0.7rem 1rem;
-  border-radius: 999px;
-  background: var(--link);
-  color: var(--on-link);
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-}
-.fallback,
-.legal {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.fallback button {
-  display: block;
-  padding: 0.5rem 0;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.legal {
-  margin-top: 2.5rem;
-  font-size: 0.75rem;
-}
-.code {
-  overflow-wrap: anywhere;
-  -webkit-user-select: all;
-  user-select: all;
-}
-@font-face {
-  font-family: Fraunces;
-  src: url("fonts/Fraunces_500Medium.ttf");
-  font-weight: 500;
-  font-display: swap;
-}
-.invite {
-  margin-bottom: 0.75rem;
-  font: 500 2.25rem/1.2 Fraunces, Georgia, serif;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
 }
