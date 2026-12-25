@@ -1,22 +1,4 @@
 /* Only the join page uses this. The colours are in ../style.css. */
-@font-face {
-  font-family: Fraunces;
-  src: url("../fonts/Fraunces_500Medium.ttf");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: Geist;
-  src: url("../fonts/Geist_400Regular.ttf");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Geist;
-  src: url("../fonts/Geist_600SemiBold.ttf");
-  font-weight: 600;
-  font-display: swap;
-}
 :root {
   --on-link: #fcf8f0;
   --phone: #2a1c12;
@@ -32,18 +14,21 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 body {
-  font: 17px/1.45 Geist, system-ui, sans-serif;
+  font: 17px/1.45 system-ui, sans-serif;
 }
 main {
   box-sizing: border-box;
   max-width: 27rem;
   padding: 2.5rem 1.25rem 1.5rem;
+  overflow-wrap: break-word;
   text-align: center;
 }
 h1 {
   margin: 0;
-  font: 500 2.5rem/1.1 Fraunces, Georgia, serif;
-  letter-spacing: -0.045em;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.033em;
   text-wrap: balance;
 }
 h2 {
@@ -53,6 +38,7 @@ h2 {
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.3;
+  text-wrap: balance;
 }
 p {
   margin: 0;
@@ -115,7 +101,9 @@ the two badges are the same height. */
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   min-height: 3.25rem;
+  padding: 0.5rem 1.25rem;
   border-radius: 999px;
   background: var(--link);
   color: var(--on-link);
@@ -169,4 +157,15 @@ footer a {
   font-size: 0.7rem;
   line-height: 1.5;
   text-wrap: balance;
+}
+/* Korean puts spaces between its words, so a line need not end inside one. */
+:lang(ko) {
+  word-break: keep-all;
+}
+/* Hindi and Thai letters are taller than ours, and spacing would pull the
+connected ones apart. Last, because it is for all of the text above. */
+:lang(hi),
+:lang(th) {
+  line-height: 1.5;
+  letter-spacing: normal;
 }
