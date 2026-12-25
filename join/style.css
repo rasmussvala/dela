@@ -158,7 +158,11 @@ footer a {
   line-height: 1.5;
   text-wrap: balance;
 }
-/* Korean puts spaces between its words, so a line need not end inside one. */
+/* So that a line does not end inside a word. Korean has spaces between them, and
+these two texts in Japanese have \u200b, a space of no width, where a line may
+end. */
+h1:lang(ja),
+.intro:lang(ja),
 :lang(ko) {
   word-break: keep-all;
 }
